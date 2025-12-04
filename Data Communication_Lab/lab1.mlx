@@ -1,0 +1,95 @@
+%% Lab 1 - Basic Signals
+
+%% Unit Step Signal
+% Definition: u(t) = 1 for t >= 0, 0 otherwise.
+t = -5:0.01:5;
+u = double(t >= 0);
+subplot(4,2,1)
+plot(t, u, 'LineWidth', 1.2)
+title('Unit step signal')
+xlabel('Time')
+ylabel('Amplitude')
+grid on
+axis([-6 6 -0.1 1.1])
+
+%% Logarithmic Signal
+% Definition: y(t) = ln(t). Domain t>0. We start from a small positive value
+t = 0.01:0.01:10;
+y = log(t); % natural logarithm
+subplot(4,2,2)
+plot(t, y, 'LineWidth', 1.2)
+title('Logarithmic Signal')
+xlabel('Time')
+ylabel('Amplitude')
+grid on
+axis([0 10 -3 3])
+
+%% Exponential Signal
+% Definition: y(t) = e^{t}. 
+t = -2:0.01:2;
+y = exp(t);
+subplot(4,2,3)
+plot(t, y, 'LineWidth', 1.2)
+title('Exponential Signal')
+xlabel('Time')
+ylabel('Amplitude')
+grid on
+axis([-2 2 -1 60])
+
+%% Sine Wave
+t = 0:0.001:2;
+fsig = 2; % Hz
+y = sin(2*pi*fsig*t);
+subplot(4,2,4)
+plot(t, y, 'LineWidth', 1.2)
+title('Sine Wave')
+xlabel('Time (s)')
+ylabel('Amplitude')
+grid on
+axis([0 2 -1.1 1.1])
+
+%% Sinc Signal
+t = -10:0.01:10;
+y = sinc(t);
+subplot(4,2,5)
+plot(t, y, 'LineWidth', 1.2)
+title('Sinc-Signal')
+xlabel('time')
+ylabel('sinc(t)')
+grid on
+axis([-10 10 -0.4 1.1])
+
+%% Signum Signal
+t = -6:0.01:6;
+y = sign(t);
+subplot(4,2,6)
+plot(t, y, 'LineWidth', 1.2)
+title('Signum Signal')
+xlabel('Time')
+ylabel('sign(t)')
+grid on
+axis([-6 6 -1.5 1.5])
+
+%% Ramp Signal
+% Ramp: r(t) = t for t >= 0, 0 otherwise. 
+t = -6:0.01:6;
+y = max(0, t);
+subplot(4,2,7)
+plot(t, y, 'LineWidth', 1.2)
+title('Ramp Signal')
+xlabel('Time')
+ylabel('Amplitude')
+grid on
+axis([-6 6 -0.5 5.2])
+
+%% Unit Impulse (Discrete)
+% Discrete-time unit impulse: delta[n] = 1 at n=0, else 0.
+n = -10:10;
+x = double(n == 0);
+subplot(4,2,8)
+stem(n, x, 'o', 'LineWidth', 1.2)
+title('Unit impulse signal(Discrete)')
+xlabel('n')
+ylabel('Amplitude')
+grid on
+axis([-11 11 -0.1 1.2])
